@@ -1,0 +1,178 @@
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: #1a1a19;
+  scrollbar-width: none;
+}
+
+body {
+  color: #fff;
+  font-family: var(--font-space-mono), monospace;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: #c6c7cc;
+  color: #fff;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+.page {
+  min-height: 100vh;
+  transition: opacity 200ms var(--ease-out);
+}
+
+@starting-style {
+  .page {
+    opacity: 0;
+  }
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+
+.corner {
+  position: fixed;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  height: 110px;
+  padding: 40px 50px;
+  letter-spacing: -0.5px;
+}
+
+.top-right {
+  top: 0;
+  right: 0;
+}
+
+.bottom-left {
+  bottom: 0;
+  left: 0;
+}
+
+.bottom-right {
+  right: 0;
+  bottom: 0;
+}
+
+.link {
+  transition: opacity 200ms ease;
+}
+
+.wheel {
+  width: 280px;
+  height: 280px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  transform: scale(0.94);
+  transition: transform 250ms var(--ease-out);
+}
+
+.wheel[aria-pressed="true"] {
+  transform: scale(1);
+}
+
+.wheel:active {
+  transform: scale(0.97);
+  transition-duration: 160ms;
+}
+
+.wheel-cover {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #fff;
+  opacity: 0.8;
+  animation: spin 60s linear infinite paused;
+  transition: opacity 250ms ease;
+}
+
+.wheel[aria-pressed="true"] .wheel-cover {
+  opacity: 1;
+  animation-play-state: running;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+audio {
+  display: inline-block;
+}
+
+.mobile-only {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .link:hover {
+    opacity: 0.4;
+  }
+
+  .wheel:hover .wheel-cover {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wheel,
+  .wheel[aria-pressed="true"],
+  .wheel:active {
+    transform: none;
+  }
+
+  .wheel-cover {
+    animation: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .desktop-only {
+    display: none;
+  }
+
+  .mobile-only {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    text-align: center;
+  }
+
+  .mobile-only p {
+    width: 200px;
+    margin-top: 30px;
+    line-height: 1.8;
+  }
+}

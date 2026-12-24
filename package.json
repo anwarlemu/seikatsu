@@ -1,0 +1,25 @@
+{
+  "name": "seikatsu",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "audio": "node scripts/prepare-audio.mjs",
+    "predev": "npm run audio",
+    "dev": "next dev",
+    "prebuild": "npm run audio",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "next typegen && tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "^5"
+  }
+}
