@@ -9,7 +9,7 @@ export default function HomePage() {
       <nav className="hero">
         {versions.map((version) => (
           <Link key={version.slug} href={`/${version.slug}`}>
-            {siteDescription} {version.label}
+            {`${siteDescription} ${version.label}`}
           </Link>
         ))}
       </nav>
